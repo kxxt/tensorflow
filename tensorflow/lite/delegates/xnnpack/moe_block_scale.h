@@ -35,7 +35,8 @@ limitations under the License.
 // ThinLTO (`ld.lld -Wl,--fatal-warnings`) that diagnostic is not suppressed by
 // per-TU `-Wno-pass-failed`. The hint is therefore omitted in instrumented and
 // size-optimized builds, where the loops stay correct when left scalar.
-#if defined(__clang__)
+// RISC-V without the vector extension cannot honor the vectorization hint.
+#if defined(__clang__) && (!defined(__riscv) || defined(__riscv_vector))
 #if __has_feature(address_sanitizer) || __has_feature(hwaddress_sanitizer) || \
     __has_feature(thread_sanitizer) || __has_feature(memory_sanitizer) ||     \
     __has_feature(undefined_behavior_sanitizer) ||                            \
